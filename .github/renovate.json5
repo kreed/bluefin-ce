@@ -2,14 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
+    // Batch every update into a single PR, opened at most once a week
+    "group:all",
+    "schedule:weekly",
   ],
 
   "rebaseWhen": "never",
 
   "packageRules": [
+    // The base image must track the moving tag so each build picks up the
+    // latest Bluefin; a pinned digest would freeze it until the next weekly PR
     {
-      "automerge": true,
-      "matchUpdateTypes": ["pin", "pinDigest"]
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/ublue-os/bluefin"],
+      "pinDigests": false
     },
     {
       "enabled": false,
