@@ -14,6 +14,7 @@ INCLUDED_PACKAGES=(
   gaze-gnome-extension
   gaze-gui
   gnome-shell-extension-quad9
+  java-25-openjdk
   kitty-terminfo
   quad9ctl
   xpra
